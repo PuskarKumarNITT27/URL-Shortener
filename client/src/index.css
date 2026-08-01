@@ -1,0 +1,246 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+:root {
+  font-family: "Geist Variable", sans-serif;
+
+  --app-bg: #f7f7fc;
+  --surface: #ffffff;
+
+  --primary-purple: #6d5dfb;
+  --primary-violet: #8b5cf6;
+  --primary-cyan: #22d3ee;
+
+  --text-primary: #111827;
+  --text-secondary: #6b7280;
+
+  --border-soft: #e9e8f2;
+
+  /*
+   * shadcn/ui component theme tokens.
+   *
+   * The shadcn package's own stylesheet only ships keyframes/variants —
+   * it expects the consuming app to define these color tokens. They were
+   * previously missing, which silently dropped every semantic utility
+   * (bg-primary, border-border, ring-ring, text-muted-foreground, etc.)
+   * from the build, leaving buttons, inputs and dialogs unstyled.
+   */
+  --background: #ffffff;
+  --foreground: #0f172a;
+
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+
+  --secondary: #f1f5f9;
+  --secondary-foreground: #0f172a;
+
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+
+  --accent: #eff6ff;
+  --accent-foreground: #1d4ed8;
+
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: #93c5fd;
+
+  --radius: 0.75rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 0.5rem);
+  --radius-md: calc(var(--radius) - 0.25rem);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 0.25rem);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+
+  background:
+    radial-gradient(
+      circle at 15% 10%,
+      rgba(139, 92, 246, 0.08),
+      transparent 25%
+    ),
+    radial-gradient(
+      circle at 90% 20%,
+      rgba(34, 211, 238, 0.07),
+      transparent 25%
+    ),
+    var(--app-bg);
+
+  color: var(--text-primary);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: rgba(109, 93, 251, 0.2);
+}
+
+/* Reusable premium card */
+
+.dashboard-card {
+  border: 1px solid var(--border-soft);
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.02),
+    0 8px 30px rgba(15, 23, 42, 0.04);
+  backdrop-filter: blur(14px);
+}
+
+/* Gradient text */
+
+.gradient-text {
+  background: linear-gradient(
+    135deg,
+    #6d5dfb 0%,
+    #8b5cf6 50%,
+    #22d3ee 100%
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Primary gradient */
+
+.primary-gradient {
+  background: linear-gradient(
+    135deg,
+    #6d5dfb 0%,
+    #8b5cf6 55%,
+    #22b8cf 130%
+  );
+}
+
+/* Subtle gradient background */
+
+.soft-gradient {
+  background:
+    radial-gradient(
+      circle at 0% 0%,
+      rgba(139, 92, 246, 0.13),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 100% 100%,
+      rgba(34, 211, 238, 0.11),
+      transparent 35%
+    ),
+    #ffffff;
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d8d6e5;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b9b5ce;
+}
+.icon-button {
+  display: inline-flex;
+  height: 2.25rem;
+  width: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  color: #64748b;
+  transition: 150ms ease;
+}
+.icon-button:hover { background: #f1f5f9; color: #0f172a; }
+.page-button, .secondary-button, .primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  border-radius: .5rem;
+  padding: .55rem .8rem;
+  font-size: .8rem;
+  font-weight: 600;
+}
+.page-button, .secondary-button { border: 1px solid #e2e8f0; background: white; color: #475569; }
+.page-button:disabled { cursor: not-allowed; opacity: .4; }
+.primary-button { background: #2563eb; color: white; }
+
+/* Auth brand panel texture: soft blue glow + faint dot grid */
+.auth-panel-bg {
+  background-color: #0b1220;
+  background-image:
+    radial-gradient(circle at 15% 15%, rgba(37, 99, 235, 0.45), transparent 45%),
+    radial-gradient(circle at 85% 0%, rgba(59, 130, 246, 0.28), transparent 40%),
+    radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: auto, auto, 20px 20px;
+}

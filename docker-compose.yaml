@@ -1,0 +1,87 @@
+services:
+
+  mongodb:
+    image: mongo:8
+    container_name: shortify-mongodb
+    restart: unless-stopped
+
+    volumes:
+      - mongodb_data:/data/db
+
+    networks:
+      - shortify-network
+
+
+  redis:
+    image: redis:7-alpine
+    container_name: shortify-redis
+    restart: unless-stopped
+
+    volumes:
+      - redis_data:/data
+
+    networks:
+      - shortify-network
+
+
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+
+    container_name: shortify-server
+    restart: unless-stopped
+
+    ports:
+      - "5000:5000"
+
+    environment:
+      PORT: 5000
+      NODE_ENV: production
+
+      MONGODB_URI: mongodb://mongodb:27017/url-shortener
+      REDIS_URL: redis://redis:6379
+
+      JWT_SECRET: safjdlsasaojajsfl
+
+      FRONTEND_URL: http://localhost:3000
+      BACKEND_URL: http://localhost:5000
+
+    depends_on:
+      - mongodb
+      - redis
+
+    networks:
+      - shortify-network
+
+
+  client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+
+      args:
+        VITE_API_URL: http://localhost:5000/api
+        VITE_SHORT_URL: http://localhost:5000
+
+    container_name: shortify-client
+    restart: unless-stopped
+
+    ports:
+      - "3000:80"
+
+    depends_on:
+      - server
+
+    networks:
+      - shortify-network
+
+
+volumes:
+  mongodb_data:
+  redis_data:
+
+
+networks:
+  shortify-network:
+    driver: bridge
